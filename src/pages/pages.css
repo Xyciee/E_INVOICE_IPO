@@ -1031,7 +1031,7 @@
   border-radius: 4px;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 0.76rem;
-  line-height: 1.35;
+  line-height: 1.25;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
@@ -1040,7 +1040,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 10px;
+  padding: 3px 10px;
   border-bottom: 2px solid #0f172a;
   background: #0f172a;
   color: #ffffff;
@@ -1068,7 +1068,7 @@
 }
 
 .waybill-seller-box {
-  padding: 7px 10px;
+  padding: 3px 10px;
   border-bottom: 1.5px solid #0f172a;
   text-align: center;
   background: #f8fafc;
@@ -1083,7 +1083,7 @@
 .waybill-seller-addr {
   font-size: 0.66rem;
   color: #334155;
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
 .waybill-meta-grid {
@@ -1093,7 +1093,7 @@
 }
 
 .waybill-meta-cell {
-  padding: 6px 9px;
+  padding: 2px 9px;
   border-right: 1px solid #0f172a;
   border-bottom: 1px solid #0f172a;
 }
@@ -1119,21 +1119,42 @@
   font-size: 0.76rem;
   font-weight: 800;
   color: #0f172a;
-  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+/* the grid draws the line under its last row */
+.waybill-head .waybill-meta-cell,
+.waybill-meta-cell.full-row:last-child {
+  border-bottom: none;
+}
+
+/* Label and value on one line (date, buyer fields): keeps a normal order on one 100 x 150 mm label */
+.waybill-meta-cell.one-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.waybill-meta-cell.one-line .waybill-cell-label {
+  flex: 0 0 auto;
+}
+
+.waybill-meta-cell.one-line .waybill-cell-val {
+  min-width: 0;
+}
+
+/* Note under the empty buyer fields (kept to one small line: the slip is 100 x 150 mm) */
+.waybill-buyer-note {
+  padding: 2px 9px;
+  border-bottom: none;
+  font-size: 0.62rem;
+  font-style: italic;
+  color: #334155;
 }
 
 .waybill-items-box {
-  padding: 8px 10px;
+  padding: 3px 10px;
   border-bottom: 1.5px solid #0f172a;
-}
-
-.waybill-section-tag {
-  font-size: 0.64rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #334155;
-  margin-bottom: 4px;
 }
 
 .waybill-items-table {
@@ -1145,19 +1166,19 @@
 .waybill-items-table th {
   border-bottom: 1.5px solid #0f172a;
   text-align: left;
-  padding: 3px 2px;
+  padding: 2px;
   font-size: 0.64rem;
   text-transform: uppercase;
 }
 
 .waybill-items-table td {
-  padding: 4px 2px;
+  padding: 2px;
   border-bottom: 1px dashed #cbd5e1;
   vertical-align: top;
 }
 
 .waybill-tax-box {
-  padding: 6px 10px;
+  padding: 2px 10px;
   border-bottom: 2px solid #0f172a;
   font-size: 0.7rem;
   background: #f8fafc;
@@ -1166,14 +1187,14 @@
 .waybill-tax-row {
   display: flex;
   justify-content: space-between;
-  padding: 1.5px 0;
+  padding: 0.5px 0;
 }
 
 .waybill-total-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 10px;
+  padding: 4px 10px;
   background: #0f172a;
   color: #ffffff;
   font-weight: 900;
@@ -1182,8 +1203,6 @@
 
 /* Information under the total, outside the VAT figures: platform voucher / amount paid by buyer (2026-11-25) */
 .waybill-info-box {
-  padding: 4px 10px;
-  border-bottom: 1px dashed #cbd5e1;
   font-size: 0.66rem;
   color: #334155;
 }
@@ -1197,14 +1216,21 @@
   margin-bottom: 1px;
 }
 
-/* Buyer portal QR code under the total (kept small: the slip is 100 x 150 mm) */
-.waybill-portal-box {
+/* Under the total: payment lines and the buyer portal QR code side by side (kept small: the slip is 100 x 150 mm) */
+.waybill-foot {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 8px;
-  border-top: 1px dashed #94a3b8;
+  padding: 3px 8px 3px 10px;
   background: #ffffff;
+}
+
+.waybill-foot-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .waybill-portal-qr {
@@ -1271,31 +1297,76 @@
     box-shadow: none !important;
     background: #ffffff !important;
   }
+  /* A long order continues on a second label instead of being cut off (2026-12-18). Only the slip prints: without
+     the one-label limit above, anything else left on the page would come out as extra labels. */
+  html:has(#bir-printable-invoice-slip),
+  body:has(#bir-printable-invoice-slip) {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  body:has(#bir-printable-invoice-slip) *:not(:has(#bir-printable-invoice-slip)):not(#bir-printable-invoice-slip):not(#bir-printable-invoice-slip *) {
+    display: none !important;
+  }
+  body *:has(#bir-printable-invoice-slip) {
+    display: block !important;
+    position: static !important;
+    width: 100mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    overflow: visible !important;
+    transform: none !important;
+    animation: none !important;
+  }
   #bir-printable-invoice-slip {
     display: block !important;
-    position: relative !important;
     width: 100mm !important;
     max-width: 100mm !important;
-    height: 148mm !important;
-    margin: 0 auto !important;
+    margin: 0 !important;
     padding: 2mm !important;
     box-sizing: border-box !important;
     background: #ffffff !important;
     color: #000000 !important;
-    page-break-after: avoid !important;
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
   #bir-printable-invoice-slip .waybill-sheet {
+    display: block !important;
     max-width: 100% !important;
     width: 100% !important;
-    height: 100% !important;
+    overflow: visible !important;
     box-shadow: none !important;
     border: 2px solid #000000 !important;
     border-radius: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  /* the head (platform, store, seller, order and invoice number) repeats on every label */
+  #bir-printable-invoice-slip .waybill-flow {
+    display: table;
+    width: 100%;
+  }
+  #bir-printable-invoice-slip .waybill-head {
+    display: table-header-group;
+    break-inside: avoid;
+  }
+  #bir-printable-invoice-slip .waybill-body {
+    display: table-row-group;
+  }
+  /* never split an item, the totals, the payment lines or the QR code between two labels */
+  #bir-printable-invoice-slip .waybill-items-table tr,
+  #bir-printable-invoice-slip .waybill-meta-grid,
+  #bir-printable-invoice-slip .waybill-tax-box,
+  #bir-printable-invoice-slip .waybill-total-bar,
+  #bir-printable-invoice-slip .waybill-foot {
+    break-inside: avoid;
+  }
+  #bir-printable-invoice-slip .waybill-total-bar {
+    break-before: avoid;
   }
   #bir-printable-invoice-slip .waybill-total-bar {
     background: #0f172a !important;

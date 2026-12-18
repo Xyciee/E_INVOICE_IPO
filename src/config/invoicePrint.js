@@ -42,6 +42,8 @@ export const SLIP_TEXT = {
   soldTo: 'Sold To',
   address: 'Address',
   tinBranch: 'TIN - Branch',
+  // Under the empty buyer fields of a marketplace invoice (user decision 2026-12-18).
+  buyerNotProvided: 'Buyer details not provided by the platform',
   // Small heading above the payment information lines (below the total, outside the VAT figures).
   paymentTitle: 'Payment information (not part of the invoice)',
   // The payment lines themselves come ready-made from the backend (portal/texts.py PAYMENT_TEXTS, shared with the
