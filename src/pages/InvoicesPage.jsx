@@ -34,6 +34,7 @@ import {
 import WaybillTicket from '../components/WaybillTicket';
 import PlatformBadge from '../components/PlatformBadge';
 import { SLIP_TEXT } from '../config/invoicePrint';
+import { canOpen } from '../config/apps';
 import './pages.css';
 
 const FILTER_TABS = ['All Documents', 'Shopee', 'Lazada', 'TikTok', 'Pre-Pack Orders', 'Reprinted'];
@@ -149,7 +150,7 @@ function mergePrintedAndApiDocs(localPrinted, apiDocs) {
   return [...prependedLocal, ...Array.from(map.values())];
 }
 
-export default function InvoicesPage() {
+export default function InvoicesPage({ onNavigate }) {
   const { user } = useAuth();
   const reprintReasons = normalizeReprintReasons(user?.reprintReasons);
 
@@ -1190,6 +1191,17 @@ export default function InvoicesPage() {
                     <span className="num-target meta-val">{inspectDoc.tracking || '—'}</span>
                   </div>
                 </div>
+                {onNavigate && canOpen(user, 'reissue-invoice') && !inspectDoc.isPrepack && !inspectDoc.isOdoo &&
+                  inspectDoc.documentNumber && inspectDoc.documentNumber !== '—' && (
+                  <button
+                    type="button"
+                    className="btn btn-outline"
+                    style={{ marginTop: '8px' }}
+                    onClick={() => onNavigate('reissue-invoice', { q: inspectDoc.documentNumber })}
+                  >
+                    Reissue in the customer&apos;s name
+                  </button>
+                )}
               </div>
 
               {/* Item Card */}

@@ -1469,7 +1469,18 @@ export function downloadWaybillSoftCopy(doc) {
   // Payment information lines below the total (2026-11-27), as on the printed slip
   const infoLines = Array.isArray(doc.paymentLines) ? doc.paymentLines : [];
   const infoHeight = infoLines.length > 0 ? 26 + infoLines.length * 16 : 0;
-  const baseHeight = 460 + linesList.length * 42 + infoHeight;
+  // A real buyer (reissued / Odoo invoice) is shown as on the printed slip; the generic marketplace buyer is not
+  const buyer = doc.printout?.buyer?.show ? doc.printout.buyer : null;
+  const measure = buyer ? document.createElement('canvas').getContext('2d') : null;
+  const buyerRows = [];
+  if (measure) {
+    measure.font = 'bold 10px sans-serif';
+    [[SLIP_TEXT.soldTo, buyer.name], [SLIP_TEXT.address, buyer.address], [SLIP_TEXT.tinBranch, buyer.tin_branch]]
+      .filter(([, value]) => value)
+      .forEach(([label, value]) => buyerRows.push({ label, text: wrapTextLines(measure, value, 285) }));
+  }
+  const buyerHeight = buyerRows.reduce((sum, row) => sum + row.text.length * 14, 0) + (buyerRows.length > 0 ? 10 : 0);
+  const baseHeight = 460 + linesList.length * 42 + infoHeight + buyerHeight;
   const height = Math.max(600, baseHeight);
 
   const canvas = document.createElement('canvas');
@@ -1569,6 +1580,26 @@ export function downloadWaybillSoftCopy(doc) {
   ctx.fillText(issuedLine.slice(0, 52), 18, y + 28);
 
   y += 36;
+
+  if (buyerRows.length > 0) {
+    let by = y + 14;
+    buyerRows.forEach((row) => {
+      ctx.fillStyle = '#475569';
+      ctx.font = 'bold 9px sans-serif';
+      ctx.fillText(row.label.toUpperCase(), 18, by);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 10px sans-serif';
+      row.text.forEach((text) => {
+        ctx.fillText(text, 105, by);
+        by += 14;
+      });
+    });
+    y += buyerHeight;
+    ctx.beginPath();
+    ctx.moveTo(10, y);
+    ctx.lineTo(width - 10, y);
+    ctx.stroke();
+  }
 
   ctx.fillStyle = '#0f172a';
   ctx.font = 'bold 10px sans-serif';

@@ -13,6 +13,7 @@ import SettingsPage from './pages/SettingsPage';
 import ApiTesterPage from './pages/ApiTesterPage';
 import ApiSpeedTestPage from './pages/ApiSpeedTestPage';
 import CreditNotesPage from './pages/CreditNotesPage';
+import ReissueInvoicePage from './pages/ReissueInvoicePage';
 import OdooInvoicesPage from './pages/OdooInvoicesPage';
 import OdooSettingsPage from './pages/OdooSettingsPage';
 import UsersPage from './pages/UsersPage';
@@ -30,6 +31,7 @@ const VALID_PAGES = new Set([
   'missed-scans',
   'invoices',
   'credit-notes',
+  'reissue-invoice',
   'settings',
   'api-tester',
   'api-speed-test',
@@ -48,6 +50,7 @@ const PAGE_TAB_TITLES = {
   'missed-scans': 'Missed Scans',
   invoices: 'Invoices Tracker',
   'credit-notes': 'Credit Notes',
+  'reissue-invoice': 'Reissue Invoice',
   settings: 'Settings',
   'api-tester': 'API Tester',
   'api-speed-test': 'API Speed Test',
@@ -176,9 +179,11 @@ function AppContent() {
       case 'missed-scans':
         return <MissedScansPage onNavigate={setActivePage} />;
       case 'invoices':
-        return <InvoicesPage />;
+        return <InvoicesPage onNavigate={setActivePage} />;
       case 'credit-notes':
         return <CreditNotesPage hint={pageHint} />;
+      case 'reissue-invoice':
+        return <ReissueInvoicePage hint={pageHint} />;
       case 'settings':
         return <SettingsPage />;
       case 'api-tester':

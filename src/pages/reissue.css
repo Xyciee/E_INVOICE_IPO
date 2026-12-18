@@ -1,0 +1,125 @@
+/* Reissue invoice screen (2026-12-18). Prefix reissue-; banners, dialog and inputs come from odoo.css. */
+
+.reissue-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.reissue-search .reissue-field {
+  flex: 1 1 280px;
+  max-width: 480px;
+  margin-bottom: 0;
+}
+
+.reissue-gap {
+  margin: 14px 0 0;
+}
+
+.reissue-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.reissue-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: 28px;
+  margin-top: 20px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .reissue-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.reissue-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.reissue-field .odoo-input {
+  width: 100%;
+  font-weight: 400;
+}
+
+.reissue-field .odoo-input[aria-invalid='true'] {
+  border-color: var(--danger-hover);
+}
+
+.reissue-textarea.odoo-input {
+  height: auto;
+  padding: 8px 10px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.reissue-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.reissue-help {
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.reissue-error {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--danger-hover);
+}
+
+.reissue-preview {
+  margin-top: 10px;
+}
+
+.reissue-confirm {
+  grid-template-columns: 1fr;
+}
+
+.reissue-steps {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.reissue-link {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.reissue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.reissue-actions a.btn {
+  text-decoration: none;
+}
+
+.reissue-columns p.odoo-muted {
+  margin: 2px 0 12px;
+}
+
+.reissue-dialog button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
