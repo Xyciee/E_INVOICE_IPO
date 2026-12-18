@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, ScanLine, ShoppingCart, Receipt, FileMinus, Gauge, CloudDownload, PlugZap, Users, FlaskConical,
-  PackageX
+  PackageX, UserPen
 } from 'lucide-react';
 
 /*
@@ -23,6 +23,9 @@ export const APPS = [
     permission: 'view_documents', hint: 'Find an invoice and see if it was printed.' },
   { id: 'credit-notes', label: 'Credit Notes', group: 'Transactions & Billing', icon: FileMinus, color: '#f43f5e',
     permission: 'view_credit_worklist', hint: 'Cancelled or returned orders that were already invoiced.' },
+  // 2026-12-18: cancel an invoice and issue it again in the customer's name (Accounting, IT)
+  { id: 'reissue-invoice', label: 'Reissue Invoice', group: 'Transactions & Billing', icon: UserPen, color: '#0891b2',
+    permission: 'issue_credit_note', hint: "Give a customer a new invoice in their own name." },
   { id: 'odoo-invoices', label: 'Odoo Invoices', group: 'Transactions & Billing', icon: CloudDownload, color: '#0ea5e9',
     permission: 'view_odoo_invoices', hint: 'Invoices posted in Odoo, read into this system.' },
   { id: 'users', label: 'Users', group: 'Diagnostics & System', icon: Users, color: '#6366f1',
